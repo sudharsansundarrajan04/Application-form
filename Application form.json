@@ -1,0 +1,521 @@
+{
+  "name": "Application form",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Application form",
+        "formDescription": "we are hiring for a employee",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Applied Position"
+            },
+            {
+              "fieldLabel": "Years of Experience",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Expected Salary",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Technical Skills"
+            },
+            {
+              "fieldLabel": "Project Description",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1f47cb4d-aa52-49ef-92a1-b57b3862a24c",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "1084b0c1-37a1-4ce1-9e84-d4badc70598e"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HCNGtnKlTBy0hoUaQVYcQN2if_VoV-Mkp8r28KgYk2Q",
+          "mode": "list",
+          "cachedResultName": "AI Query Management System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HCNGtnKlTBy0hoUaQVYcQN2if_VoV-Mkp8r28KgYk2Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Application form",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HCNGtnKlTBy0hoUaQVYcQN2if_VoV-Mkp8r28KgYk2Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Applied Position",
+              "displayName": "Applied Position",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Years of Experience",
+              "displayName": "Years of Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Expected Salary",
+              "displayName": "Expected Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Technical Skills",
+              "displayName": "Technical Skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Project Description",
+              "displayName": "Project Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "0420b898-7d16-4adb-8705-e7f13a77b959",
+      "name": "Append or update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "McSmfaXzD4U6jXMF",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Candidate details:\nName: {{ $('On form submission').item.json['Name'] }}\nApplied Position: {{ $('On form submission').item.json['Applied Position'] }}\nYears of Experience: {{ $('On form submission').item.json['Years of Experience'] }}\nExpected Salary: {{ $('On form submission').item.json['Expected Salary'] }}\nTechnical Skills: {{ $('On form submission').item.json['Technical Skills'] }}\nProject Description: {{ $('On form submission').item.json['Project Description'] }}\n\nUsing only the details above:\n\nAnalyze the candidate's technical skills.\n\nGenerate a candidate profile summary.\n\nIdentify skills relevant to the applied position.\n\nIdentify missing or unclear information.\n\nGenerate 3 technical interview questions based on the candidate's skills.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "id": "c4d3f226-c0d8-4576-9bf8-cde8c3e0906d",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "id": "5436e4bc-dde7-4e26-8697-26e7b47a7f4c",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        208
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Dc1JZg95C3BWSQXj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "8ed1af46-ac71-4bf2-9957-965065239703",
+              "leftValue": "={{ $('On form submission').item.json['Years of Experience'] }}",
+              "rightValue": 2,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "34f0ce0a-f097-402b-8f41-9dc4045e302d",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('On form submission').item.json['Applied Position'].trim() }}",
+                    "rightValue": "Java Developer",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6714099d-7773-4c64-b5db-205512438484"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "23a726c5-22c8-4b4e-a9ce-ef9f6213ff71",
+                    "leftValue": "={{ $('On form submission').item.json['Applied Position'].trim() }}",
+                    "rightValue": "Python Developer",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "e1eb6aeb-c61b-4dec-8acf-8d4570e88b61",
+                    "leftValue": "={{ $('On form submission').item.json['Applied Position'].trim() }}",
+                    "rightValue": "Data Analyst",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "76c55415-e892-47ea-8531-b01aaad28ca4",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1072,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "sudharsansundarrajan04@gmail.com",
+        "subject": "Java Developer ",
+        "emailType": "text",
+        "message": "={{ $('On form submission').item.json['Project Description'] }}",
+        "options": {}
+      },
+      "id": "db14f4f3-308f-4f91-985a-105f84a4e950",
+      "name": "Send a message",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        -144
+      ],
+      "webhookId": "78fd0b63-7a3a-41fb-a4c6-534425693987",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XhOb3om2w1zTqSyb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sudharsansundarrajan04@gmail.com",
+        "subject": "Python Developer ",
+        "emailType": "text",
+        "message": "={{ $('On form submission').item.json['Project Description'] }}",
+        "options": {}
+      },
+      "id": "7c36c865-843f-46f3-b7d1-644cfa5522f1",
+      "name": "Send a message1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        16
+      ],
+      "webhookId": "0e42a05a-77f5-470f-9bf9-92402826700d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XhOb3om2w1zTqSyb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sudharsansundarrajan04@gmail.com",
+        "subject": "Data Analyst ",
+        "emailType": "text",
+        "message": "={{ $('On form submission').item.json['Project Description'] }}",
+        "options": {}
+      },
+      "id": "a3f807e4-a111-4e21-998a-11fa11a0ed2f",
+      "name": "Send a message2",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        144
+      ],
+      "webhookId": "e5a4ffd4-02ab-4e20-81c1-636f2cb2deb5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XhOb3om2w1zTqSyb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sudharsansundarrajan04@gmail.com",
+        "subject": "Sorry Not Eligible",
+        "emailType": "text",
+        "message": "={{ $('On form submission').item.json['Years of Experience'] }}",
+        "options": {}
+      },
+      "id": "85ac56c3-69a2-4d8a-b376-cdc3d2d1d357",
+      "name": "Send a message3",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1216,
+        304
+      ],
+      "webhookId": "7d605507-7663-405c-85d4-37c3ba5d0894",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XhOb3om2w1zTqSyb",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7d45ca7e-5cb1-47b9-b423-17f9f4ecdc88",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b91ba06b63e7db6d541e585648f74ab6ef3bd6879326da4e1c947e1c0f49c39e"
+  },
+  "nodeGroups": [],
+  "id": "8ofzsp5UxALtNMxG",
+  "tags": []
+}
